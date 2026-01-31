@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التفوق - التقرير اليومي</title>
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); direction: rtl; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: var(--primary); margin-bottom: 25px; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #475569; }
+        input, textarea, select { width: 100%; padding: 12px; margin-top: 8px; border: 2px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        input:focus, textarea:focus { border-color: var(--primary); outline: none; }
+        button { width: 100%; padding: 15px; margin-top: 25px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #1d4ed8; }
+        .footer-note { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚀 تقرير فوج التفوق</h2>
+    <p style="text-align: center;">أهلاً بك يا بطل، املأ بياناتك اليومية بعناية.</p>
+
+    <form id="attendance-form">
+        <label>👤 اسمك الكامل:</label>
+        <input type="text" name="data[name]" required placeholder="مثال: محمد الأمين">
+
+        <label>✅ هل أتممت المهام؟</label>
+        <select name="data[tasks]">
+            <option value="نعم">نعم، بالكامل 💪</option>
+            <option value="جزئياً">أتممت معظمها ⚠️</option>
+            <option value="لا">لا، واجهت صعوبات ❌</option>
+        </select>
+
+        <label>🧠 مستوى التركيز (1-10):</label>
+        <input type="number" name="data[focus]" min="1" max="10" value="7">
+
+        <label>🚧 ما هي الصعوبات التي واجهتها؟</label>
+        <textarea name="data[challenges]" placeholder="اكتب هنا أي سؤال أو فكرة لم تفهمها..."></textarea>
+
+        <label>🎙️ رأيك في حصة الديسكورد اليوم:</label>
+        <textarea name="data[discord]" placeholder="هل كان الشرح واضحاً؟"></textarea>
+
+        <label>💡 هل لديك أي اقتراح؟</label>
+        <textarea name="data[suggestion]" placeholder="اكتب أي شيء تريده من المدرب..."></textarea>
+
+        <button type="submit" id="submitBtn">إرسال التقرير للمدرب 🚀</button>
+    </form>
+    <p class="footer-note">سيتم تسجيل التقرير فوراً في لوحة تحكم المدرب.</p>
+</div>
+
+<script>
+    const form = document.getElementById('attendance-form');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      
+      // تغيير نص الزر عند الإرسال ليعرف الطالب أن العملية جارية
+      btn.innerText = "جاري الإرسال... انتظر قليلاً";
+      btn.style.background = "#94a3b8";
+
+      fetch('https://sheetdb.io/api/v1/byrry5h5penv7', {
+          method : 'POST',
+          body: new FormData(document.getElementById("attendance-form")),
+      }).then(
+          response => response.json()
+      ).then((html) => {
+        // رسالة نجاح
+        alert('أحسنت! تم إرسال تقريرك بنجاح. نلتقي غداً!');
+        form.reset();
+        btn.innerText = "إرسال التقرير للمدرب 🚀";
+        btn.style.background = "#2563eb";
+      }).catch(error => {
+        alert('حدث خطأ، حاول مرة أخرى');
+        btn.innerText = "إرسال التقرير للمدرب 🚀";
+        btn.style.background = "#2563eb";
+      });
+    });
+</script>
+
+</body>
+</html>
